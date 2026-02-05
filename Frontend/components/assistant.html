@@ -1,0 +1,171 @@
+<div class="flex-1 flex flex-col h-full relative bg-slate-50">
+  <div
+    class="h-18 bg-white/90 backdrop-blur-md border-b border-slate-200 flex items-center px-6 justify-between flex-shrink-0 z-20 sticky top-0"
+  >
+    <div class="flex items-center gap-4">
+      <div class="relative">
+        <div
+          class="w-12 h-12 rounded-full bg-green-100 p-1 ring-2 ring-white shadow-sm"
+        >
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png"
+            alt="EcoBot"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div
+          class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full animate-pulse shadow-sm"
+        ></div>
+      </div>
+
+      <div>
+        <h2
+          class="font-bold text-slate-800 text-lg leading-tight flex items-center gap-2"
+        >
+          Eco-Assistant
+          <i
+            class="fa-solid fa-certificate text-blue-500 text-xs"
+            title="Verified AI"
+          ></i>
+        </h2>
+        <div
+          class="flex items-center gap-1.5 text-xs text-slate-500 font-medium"
+        >
+          <i class="fa-solid fa-bolt text-yellow-400"></i>
+          <span>Powered by Gemini</span>
+        </div>
+      </div>
+    </div>
+
+    <button
+      onclick="document.getElementById('chat-history').innerHTML = ''"
+      class="w-10 h-10 rounded-full bg-slate-50 hover:bg-red-50 text-slate-400 hover:text-red-500 flex items-center justify-center transition-all shadow-sm border border-slate-100"
+      title="Clear Chat"
+    >
+      <i class="fa-solid fa-trash-can"></i>
+    </button>
+  </div>
+
+  <div
+    id="chat-history"
+    class="flex-1 overflow-y-auto p-4 space-y-6 scroll-smooth chat-bg"
+  >
+    <div
+      class="flex flex-col gap-2 items-start animate-fade-in-up max-w-[90%] md:max-w-[75%]"
+    >
+      <div class="flex items-end gap-3">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png"
+          class="w-8 h-8 mb-1 drop-shadow-sm"
+        />
+
+        <div
+          class="msg-ai px-5 py-4 rounded-2xl rounded-bl-none text-slate-700 leading-relaxed shadow-sm"
+        >
+          <p
+            class="font-bold text-pine-800 mb-2 text-lg flex items-center gap-2"
+          >
+            Hello there!
+            <i class="fa-solid fa-hand-sparkles text-yellow-500"></i>
+          </p>
+          <p class="mb-3">
+            I'm your smart waste guide. I can help you segregate trash or find
+            collection schedules.
+          </p>
+          <p
+            class="text-sm text-slate-400 font-semibold uppercase tracking-wider text-[10px]"
+          >
+            Tap a suggestion:
+          </p>
+        </div>
+      </div>
+
+      <div class="pl-11 flex flex-wrap gap-2">
+        <button
+          onclick="fillAndSend('Is Styrofoam recyclable?')"
+          class="suggestion-chip group"
+        >
+          <i
+            class="fa-solid fa-recycle text-green-500 group-hover:text-green-600 mr-1.5"
+          ></i>
+          Styrofoam?
+        </button>
+        <button
+          onclick="fillAndSend('Garbage schedule')"
+          class="suggestion-chip group"
+        >
+          <i
+            class="fa-solid fa-truck-fast text-blue-500 group-hover:text-blue-600 mr-1.5"
+          ></i>
+          Schedule
+        </button>
+        <button
+          onclick="fillAndSend('How to handle E-Waste?')"
+          class="suggestion-chip group"
+        >
+          <i
+            class="fa-solid fa-battery-full text-red-500 group-hover:text-red-600 mr-1.5"
+          ></i>
+          E-Waste
+        </button>
+      </div>
+    </div>
+
+    <div id="typing-indicator" class="hidden animate-fade-in-up pl-11">
+      <div class="typing-indicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="p-4 bg-transparent pointer-events-none sticky bottom-0 z-30 pb-safe"
+  >
+    <div
+      class="max-w-4xl mx-auto pointer-events-auto bg-white rounded-2xl shadow-2xl shadow-slate-200/50 border border-slate-100 p-2 flex items-center gap-2 ring-1 ring-slate-100"
+    >
+      <button
+        onclick="showSection('upload')"
+        class="w-10 h-10 rounded-xl text-slate-400 hover:text-pine-600 hover:bg-pine-50 flex items-center justify-center transition-colors"
+        title="Upload Image"
+      >
+        <i class="fa-solid fa-image text-lg"></i>
+      </button>
+
+      <button
+        onclick="showSection('scanner')"
+        class="w-10 h-10 rounded-xl text-slate-400 hover:text-pine-600 hover:bg-pine-50 flex items-center justify-center transition-colors md:hidden"
+        title="Open Camera"
+      >
+        <i class="fa-solid fa-camera text-lg"></i>
+      </button>
+
+      <input
+        id="chat-input"
+        type="text"
+        class="flex-1 bg-transparent border-none focus:ring-0 text-slate-700 placeholder:text-slate-400 font-medium px-2"
+        placeholder="Type a message..."
+        autocomplete="off"
+        onkeydown="if (event.key === 'Enter') handleChatSubmit(event);"
+      />
+
+      <button
+        onclick="handleChatSubmit(event)"
+        class="w-11 h-11 bg-gradient-to-br from-pine-600 to-pine-500 hover:from-pine-700 hover:to-pine-600 text-white rounded-xl flex items-center justify-center shadow-lg shadow-pine-600/30 transition-all hover:scale-105 active:scale-95"
+      >
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Helper to make chips work
+  function fillAndSend(text) {
+    const input = document.getElementById("chat-input");
+    input.value = text;
+    handleChatSubmit({ preventDefault: () => {} });
+  }
+</script>

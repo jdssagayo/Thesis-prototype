@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoSort Baguio - Intelligent Waste System</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body
+    class="bg-gray-950 text-gray-200 h-screen flex flex-col md:flex-row overflow-hidden relative"
+  >
+    <div id="sidebar-placeholder"></div>
+
+    <main
+      class="flex-1 flex flex-col h-full relative overflow-hidden transition-all duration-300"
+    >
+      <div id="scanner-placeholder" class="flex-1"></div>
+      <div id="upload-placeholder" class="hidden flex-1"></div>
+      <div id="assistant-placeholder" class="hidden flex-1"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+      async function loadComponent(placeholderId, filePath) {
+        try {
+          const response = await fetch(filePath);
+          const content = await response.text();
+          document.getElementById(placeholderId).innerHTML = content;
+        } catch (err) {
+          console.error("Could not load component:", filePath, err);
+        }
+      }
+
+      // Load all your separate HTML parts on startup
+      window.addEventListener("DOMContentLoaded", () => {
+        loadComponent("sidebar-placeholder", "components/sidebar.html");
+        loadComponent("scanner-placeholder", "components/scanner.html");
+        loadComponent("upload-placeholder", "components/upload.html");
+        loadComponent("assistant-placeholder", "components/assistant.html");
+      });
+    </script>
+  </body>
+</html>

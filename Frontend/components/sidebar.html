@@ -1,0 +1,146 @@
+<div
+  id="sidebar-overlay"
+  onclick="toggleSidebar()"
+  class="fixed inset-0 bg-black/80 z-40 hidden md:hidden backdrop-blur-sm transition-opacity duration-300"
+></div>
+
+<aside
+  id="sidebar"
+  class="bg-[#0b0f19] h-screen flex-shrink-0 flex flex-col z-50 border-r border-white/5 fixed inset-y-0 left-0 md:relative transition-all duration-300 ease-in-out w-64 transform -translate-x-full md:translate-x-0"
+>
+  <div
+    id="sidebar-header"
+    class="p-4 flex items-center gap-4 h-20 transition-all duration-300"
+  >
+    <button
+      onclick="toggleSidebar()"
+      class="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors flex-shrink-0"
+      title="Toggle Menu"
+    >
+      <i id="sidebar-toggle-icon" class="fa-solid fa-bars text-xl"></i>
+    </button>
+
+    <div
+      class="sidebar-text flex items-center gap-3 overflow-hidden whitespace-nowrap transition-all duration-300"
+    >
+      <div
+        class="relative w-8 h-8 flex items-center justify-center flex-shrink-0"
+      >
+        <div
+          class="absolute inset-0 bg-emerald-500 blur-lg opacity-20 rounded-full"
+        ></div>
+        <i class="fa-solid fa-leaf text-xl text-emerald-400"></i>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold text-white tracking-tight leading-none">
+          EcoSort
+        </h1>
+        <p
+          class="text-[9px] text-emerald-500 font-bold tracking-widest uppercase mt-0.5"
+        >
+          System Ready
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <nav
+    id="sidebar-nav"
+    class="flex-1 px-3 space-y-2 mt-2 overflow-hidden flex flex-col"
+  >
+    <a
+      href="#"
+      onclick="
+        event.preventDefault();
+        showSection('scanner');
+        if (window.innerWidth < 768) toggleSidebar();
+      "
+      class="nav-item active group flex items-center gap-4 px-3 py-3 rounded-lg transition-all duration-200 relative hover:bg-white/5"
+    >
+      <div class="w-10 flex justify-center flex-shrink-0">
+        <i
+          class="fa-solid fa-camera text-xl text-gray-500 group-hover:text-emerald-300 group-[.active]:text-emerald-400 transition-colors"
+        ></i>
+      </div>
+      <span
+        class="sidebar-text text-sm font-medium text-gray-500 group-hover:text-gray-200 group-[.active]:text-white whitespace-nowrap transition-all duration-300"
+      >
+        Live Scanner
+      </span>
+      <div
+        class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#34d399] opacity-0 group-[.active]:opacity-100 transition-opacity"
+      ></div>
+    </a>
+
+    <a
+      href="#"
+      onclick="
+        event.preventDefault();
+        showSection('upload');
+        if (window.innerWidth < 768) toggleSidebar();
+      "
+      class="nav-item group flex items-center gap-4 px-3 py-3 rounded-lg transition-all duration-200 relative hover:bg-white/5"
+    >
+      <div class="w-10 flex justify-center flex-shrink-0">
+        <i
+          class="fa-solid fa-cloud-arrow-up text-xl text-gray-500 group-hover:text-emerald-300 group-[.active]:text-emerald-400 transition-colors"
+        ></i>
+      </div>
+      <span
+        class="sidebar-text text-sm font-medium text-gray-500 group-hover:text-gray-200 group-[.active]:text-white whitespace-nowrap transition-all duration-300"
+      >
+        Upload Image
+      </span>
+      <div
+        class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#34d399] opacity-0 group-[.active]:opacity-100 transition-opacity"
+      ></div>
+    </a>
+
+    <a
+      href="#"
+      onclick="
+        event.preventDefault();
+        showSection('assistant');
+        if (window.innerWidth < 768) toggleSidebar();
+      "
+      class="nav-item group flex items-center gap-4 px-3 py-3 rounded-lg transition-all duration-200 relative hover:bg-white/5"
+    >
+      <div class="w-10 flex justify-center flex-shrink-0">
+        <i
+          class="fa-solid fa-robot text-xl text-gray-500 group-hover:text-emerald-300 group-[.active]:text-emerald-400 transition-colors"
+        ></i>
+      </div>
+      <span
+        class="sidebar-text text-sm font-medium text-gray-500 group-hover:text-gray-200 group-[.active]:text-white whitespace-nowrap transition-all duration-300"
+      >
+        AI Assistant
+      </span>
+      <div
+        class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#34d399] opacity-0 group-[.active]:opacity-100 transition-opacity"
+      ></div>
+    </a>
+  </nav>
+
+  <div
+    id="sidebar-footer"
+    class="p-4 border-t border-white/5 mt-auto overflow-hidden transition-all duration-300"
+  >
+    <div class="flex items-center gap-4 px-2">
+      <div class="w-10 flex justify-center flex-shrink-0">
+        <div class="relative w-2 h-2">
+          <div
+            class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"
+          ></div>
+          <div
+            class="absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-75"
+          ></div>
+        </div>
+      </div>
+      <p
+        class="sidebar-text text-[10px] font-mono text-gray-400 uppercase tracking-widest whitespace-nowrap transition-all duration-300"
+      >
+        Gemini Connected
+      </p>
+    </div>
+  </div>
+</aside>

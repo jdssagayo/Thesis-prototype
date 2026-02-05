@@ -1,0 +1,121 @@
+<div class="flex-1 flex flex-col h-full relative bg-black overflow-hidden">
+  <div
+    id="camera-section"
+    class="flex-1 relative bg-black flex justify-center items-center overflow-hidden"
+  >
+    <video
+      id="camera-feed"
+      autoplay
+      playsinline
+      muted
+      class="absolute w-full h-full object-cover opacity-80"
+    ></video>
+
+    <div id="camera-placeholder" class="text-center z-0 relative">
+      <div
+        class="w-24 h-24 bg-gray-900 rounded-full flex items-center justify-center mx-auto mb-6 border border-gray-800 shadow-2xl"
+      >
+        <i class="fa-solid fa-camera text-4xl text-gray-600"></i>
+      </div>
+      <button
+        onclick="startCamera()"
+        class="px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold transition-all shadow-lg shadow-emerald-900/20 tracking-wide uppercase text-sm"
+      >
+        Initialize Camera
+      </button>
+    </div>
+
+    <div
+      id="camera-controls"
+      class="hidden absolute inset-0 z-10 p-6 flex flex-col justify-between pointer-events-none"
+    >
+      <div class="flex justify-between items-start pointer-events-auto">
+        <div
+          class="bg-black/50 backdrop-blur text-emerald-400 px-4 py-2 rounded-lg text-xs font-mono font-bold border border-emerald-500/30 flex items-center gap-2"
+        >
+          <span
+            class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"
+          ></span>
+          SYSTEM ACTIVE
+        </div>
+        <button
+          onclick="stopCamera()"
+          class="bg-red-900/80 hover:bg-red-600 text-white w-10 h-10 rounded-lg flex items-center justify-center border border-red-500/30 transition shadow-lg"
+        >
+          <i class="fa-solid fa-power-off"></i>
+        </button>
+      </div>
+      <div
+        id="scan-overlay"
+        class="absolute inset-0 hidden pointer-events-none -z-10"
+      >
+        <div class="scan-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="log-panel"
+    class="bg-[#0b0f19] border-t border-white/10 flex flex-col z-20 shadow-[0_-5px_30px_rgba(0,0,0,0.5)] relative transition-height duration-75 ease-out"
+    style="height: 40%; min-height: 80px; max-height: 85%"
+  >
+    <div
+      id="drag-handle"
+      class="w-full h-6 bg-[#0b0f19] flex items-center justify-center cursor-ns-resize border-b border-white/5 touch-none hover:bg-white/5 transition-colors"
+      onmousedown="startDrag(event)"
+      ontouchstart="startDrag(event)"
+    >
+      <div class="w-12 h-1 bg-gray-700 rounded-full"></div>
+    </div>
+
+    <div class="w-full h-full flex flex-col overflow-hidden">
+      <div
+        class="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-[#0b0f19]"
+      >
+        <h2 class="font-bold text-gray-100 flex items-center gap-3 text-lg">
+          <i class="fa-solid fa-layer-group text-emerald-500"></i>
+          Detection Log
+        </h2>
+
+        <div class="flex items-center gap-4">
+          <div
+            class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/5"
+          >
+            <span
+              class="text-[11px] font-bold text-gray-400 uppercase tracking-wider"
+              >SCAN</span
+            >
+            <label class="inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                id="auto-toggle"
+                class="sr-only peer"
+                onchange="toggleAutoScan(this)"
+              />
+              <div
+                class="relative w-10 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"
+              ></div>
+            </label>
+          </div>
+          <span
+            id="scan-count"
+            class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-4 py-2 rounded-lg border border-emerald-500/20 tracking-wide"
+          >
+            0 DETECTED
+          </span>
+        </div>
+      </div>
+
+      <div
+        id="scanner-results-container"
+        class="flex-1 overflow-y-auto px-6 py-4 space-y-3 bg-[#0b0f19]"
+      >
+        <div id="scanner-empty-state" class="text-center mt-12 opacity-40">
+          <p class="text-gray-500 text-xs font-mono tracking-[0.2em]">
+            -- WAITING FOR INPUT --
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
